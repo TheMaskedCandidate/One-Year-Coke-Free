@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>1 Year Coke-Free Celebration</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Cute background icons (monkeys, hearts, soda) -->
+    <div class="bg-icons" aria-hidden="true">
+      <span class="bg-icon">🐵</span>
+      <span class="bg-icon">💕</span>
+      <span class="bg-icon">🥤</span>
+      <span class="bg-icon">🐵</span>
+      <span class="bg-icon">💗</span>
+      <span class="bg-icon">🥤</span>
+      <span class="bg-icon">💕</span>
+      <span class="bg-icon">🐵</span>
+      <span class="bg-icon">🥤</span>
+      <span class="bg-icon">💗</span>
+      <span class="bg-icon">🐵</span>
+      <span class="bg-icon">💕</span>
+      <span class="bg-icon">🥤</span>
+      <span class="bg-icon">💗</span>
+      <span class="bg-icon">🐵</span>
+      <span class="bg-icon">💕</span>
+      <span class="bg-icon">🥤</span>
+      <span class="bg-icon">💗</span>
+      <span class="bg-icon">🐵</span>
+      <span class="bg-icon">💕</span>
+      <span class="bg-icon">🥤</span>
+      <span class="bg-icon">💗</span>
+      <span class="bg-icon">🐵</span>
+      <span class="bg-icon">💕</span>
+    </div>
+
+    <!-- Full-screen confetti canvas overlay -->
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+    <div id="app">
+      <header class="app-header">
+        <div class="pill">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span class="pill-text">Milestone unlocked • <span id="currentDateText"></span></span>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <!-- Step 1: Landing screen -->
+        <section id="landingSection" class="view-section landing-section" aria-label="Landing screen">
+          <div class="card landing-card fade-in">
+            <p class="landing-text">
+              <span class="icon-inline large" aria-hidden="true">🐵</span> Hey, guess what?
+            </p>
+            <button id="landingButton" class="btn primary-btn">What?</button>
+          </div>
+        </section>
+
+        <!-- Main celebration section (used for poem and supporter paths) -->
+        <section id="mainSection" class="view-section main-section hidden" aria-label="Celebration content">
+          <div class="card hero-card fade-in-up">
+            <p class="eyebrow" id="milestoneEyebrow"><span aria-hidden="true">💕</span> Milestone</p>
+            <h1 id="milestoneTitle"></h1>
+            <p id="milestoneSubtitle" class="subtitle"></p>
+            <p id="celebrationMessage" class="celebration-message"></p>
+          </div>
+
+          <div class="stats-row fade-in-up" aria-label="Time since milestone">
+            <div class="stat-card">
+              <span class="stat-label"><span class="stat-icon" aria-hidden="true">🥤</span> Days Coke-free</span>
+              <span id="daysStat" class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label"><span class="stat-icon" aria-hidden="true">💕</span> Hours Coke-free</span>
+              <span id="hoursStat" class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label"><span class="stat-icon" aria-hidden="true">🥤</span> Minutes Coke-free</span>
+              <span id="minutesStat" class="stat-value">0</span>
+            </div>
+          </div>
+
+          <div class="actions-row fade-in-up">
+            <button id="confettiButton" class="btn secondary-btn" aria-label="Launch confetti">
+              Launch confetti 🎉
+            </button>
+            <button id="hypeButton" class="btn ghost-btn">
+              New hype line ✨
+            </button>
+            <button id="shareButton" class="btn outline-btn" aria-label="Share or copy link">
+              Share / Copy link 🔗
+            </button>
+          </div>
+
+          <p id="hypeMeta" class="hype-meta">hype generator • 1/1</p>
+          <p id="hypeLine" class="hype-line"></p>
+
+          <!-- Friend path content -->
+          <section
+            id="poemContent"
+            class="path-section hidden"
+            aria-labelledby="poemTitle"
+          >
+            <div class="card content-card fade-in-up">
+              <h2 class="path-title">
+                <span class="icon-inline xlarge" aria-hidden="true">💕</span>
+                <span id="poemTitle"></span>
+              </h2>
+              <pre id="poemBody" class="poem-body" aria-label="Celebration poem"></pre>
+              <p class="signature-line">— Zain Owais Arif</p>
+              <div class="path-actions">
+                <button
+                  id="friendConfettiButton"
+                  class="btn primary-btn"
+                  aria-label="Launch confetti for friend"
+                >
+                  Launch confetti 🎉
+                </button>
+                <button id="backFromPoemButton" class="btn ghost-btn">
+                  Back
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Supporter path content -->
+          <section
+            id="congratsContent"
+            class="path-section hidden"
+            aria-labelledby="congratsTitle"
+          >
+            <div class="card content-card fade-in-up">
+              <h2 id="congratsTitle" class="path-title">
+                <span class="icon-inline xlarge" aria-hidden="true">💗</span> Celebrate by sending them your congratulations!
+              </h2>
+              <p class="supporter-instructions">
+                Pick a method below and send your message.
+              </p>
+
+              <div class="contact-buttons">
+                <a
+                  id="emailLink"
+                  class="btn outline-btn"
+                  href="#"
+                >
+                  Email them
+                </a>
+              </div>
+
+              <div class="template-card">
+                <label for="templateMessage" class="template-label">
+                  Message template you can copy
+                </label>
+                <textarea
+                  id="templateMessage"
+                  class="template-textarea"
+                  rows="3"
+                  readonly
+                ></textarea>
+                <button id="copyTemplateButton" class="btn ghost-btn">
+                  Copy
+                </button>
+              </div>
+
+              <div class="guestbook">
+                <h3 class="guestbook-title"><span aria-hidden="true">🐵</span> Sign the card</h3>
+                <p class="guestbook-subtitle">
+                  Leave a short note cheering them on (max 140 characters).
+                </p>
+                <form id="guestbookForm" class="guestbook-form">
+                  <div class="form-row">
+                    <label for="guestName" class="form-label">Name (optional)</label>
+                    <input
+                      id="guestName"
+                      class="input"
+                      type="text"
+                      placeholder="Your name"
+                      maxlength="40"
+                    />
+                  </div>
+                  <div class="form-row">
+                    <label for="guestMessage" class="form-label">Message</label>
+                    <textarea
+                      id="guestMessage"
+                      class="input"
+                      rows="2"
+                      maxlength="140"
+                      required
+                      placeholder="Your hype message (max 140 chars)"
+                    ></textarea>
+                  </div>
+                  <div class="guestbook-actions">
+                    <button type="submit" class="btn primary-btn">
+                      Add
+                    </button>
+                    <button
+                      id="clearGuestbookButton"
+                      type="button"
+                      class="btn ghost-btn"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                </form>
+
+                <div class="guestbook-list-container">
+                  <ul id="guestbookList" class="guestbook-list" aria-live="polite"></ul>
+                </div>
+              </div>
+
+              <div class="path-actions">
+                <button id="backFromCongratsButton" class="btn ghost-btn">
+                  Back
+                </button>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal for friend/supporter choice -->
+    <div
+      id="choiceModal"
+      class="modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalHeadline"
+    >
+      <div class="modal-backdrop"></div>
+      <div class="modal-content card modal-card pop-in">
+        <button id="closeModalButton" class="modal-close" aria-label="Close">
+          ×
+        </button>
+        <p class="modal-icons" aria-hidden="true">🐵 🥤 💕</p>
+        <h2 id="modalHeadline" class="modal-headline"></h2>
+        <p class="modal-subcopy">
+          Take a second to pick where you fit in this celebration.
+        </p>
+        <div class="modal-options">
+          <button
+            id="friendOptionButton"
+            class="btn primary-btn modal-option-btn"
+          >
+            <!-- Filled from JS: “I am {FRIEND_NAME}!” -->
+          </button>
+          <button
+            id="supporterOptionButton"
+            class="btn secondary-btn modal-option-btn"
+          >
+            that’s so cool!
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
+
